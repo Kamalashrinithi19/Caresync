@@ -1,0 +1,24 @@
+{
+    "current_stats": {
+        "avg_risk_score": 0.49920000000000003,
+        "avg_medication_adherence": 0.6788820761986263
+    },
+    "deltas": {
+        "risk_score_change_pct": 5.2631578947368505,
+        "med_adherence_change_pct": -1.9607843137254954
+    },
+    "clinical_anomalies": [
+        "Youth"
+    ],
+    "top_3_factors": [
+        "Glucose",
+        "BMI",
+        "Insulin"
+    ],
+    "mean_risk_by_age": {
+        "Youth": 0.82,
+        "Adult": 0.42214285714285715,
+        "Middle-Aged": 0.569,
+        "Senior": 0.422
+    }
+}

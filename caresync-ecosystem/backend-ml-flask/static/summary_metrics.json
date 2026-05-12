@@ -1,0 +1,15 @@
+{
+    "mean_risk_per_age_group": {
+        "Youth": 0.82,
+        "Adult": 0.42214285714285715,
+        "Middle-Aged": 0.569,
+        "Senior": 0.422
+    },
+    "top_3_contributing_factors": [
+        "Glucose",
+        "BMI",
+        "Insulin"
+    ],
+    "max_glucose_recorded": 219.11609139535017,
+    "adherence_impact_correlation": -0.7871183635286098
+}

@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-background: #F7F6FF;
+  --color-card: #FFFFFF;
+  --color-sidebar: #EEF0FF;
+  --color-hover: #E8E5FF;
+  
+  --color-primary: #6C63FF;
+  --color-primary-light: #EAE8FF;
+  --color-primary-dark: #4B44CC;
+  
+  --color-coral: #FF7B6B;
+  --color-coral-dark: #CC3A2A;
+  --color-amber: #FFB347;
+  --color-amber-dark: #CC7A00;
+  --color-green: #5CC87A;
+  --color-green-dark: #1A7A30;
+  --color-teal: #3EC9C0;
+  
+  --color-text-heading: #1A1640;
+  --color-text-body: #3D3A60;
+  --color-text-muted: #8E8AAD;
+  --color-border-ui: #DDD9F5;
+
+  /* Radius */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 12px rgba(108, 99, 255, 0.08);
+  --shadow-md: 0 6px 30px rgba(108, 99, 255, 0.13);
+
+  /* Fonts */
+  --font-sans: "Nunito", sans-serif;
+  --font-display: "Playfair Display", serif;
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-background text-text-body antialiased;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-text-heading;
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-card border border-border-ui rounded-lg p-6 shadow-sm transition-all duration-200;
+  }
+  .card:hover {
+    @apply shadow-md scale-[1.01];
+  }
+
+  .input-label {
+    @apply uppercase text-[12px] text-text-muted tracking-[0.08em] font-bold mb-1.5 block;
+  }
+
+  .input-field {
+    @apply w-full bg-background border-[1.5px] border-border-ui rounded-md py-3 px-4 text-[15px]
+           outline-none transition-all duration-200 focus:border-primary focus:ring-[3px] focus:ring-primary-light;
+  }
+
+  /* Login/Signup specific input */
+  .input-workspace {
+    @apply w-full bg-[#F7F6FF] border-[1.5px] border-[#DDD9F5] rounded-xl py-3.5 px-4 text-[15px] font-semibold text-slate-700
+           outline-none transition-all duration-200 focus:border-[#6C63FF] focus:ring-[3px] focus:ring-[#EAE8FF] placeholder:text-slate-400 placeholder:font-normal;
+  }
+
+  .input-workspace select {
+    @apply appearance-none;
+  }
+
+  .btn {
+    @apply flex items-center justify-center gap-2 font-bold text-[15px] transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white rounded-pill px-6 py-3 text-[15px] font-bold;
+  }
+
+  .btn-secondary {
+    @apply bg-primary-light text-primary rounded-pill px-6 py-3 text-[15px] font-bold;
+  }
+
+  .btn-danger {
+    @apply bg-[#FFF0EE] text-[#CC3A2A] rounded-pill px-6 py-3 text-[15px] font-bold;
+  }
+
+  /* Vibrant CTA button */
+  .btn-primary-vibrant {
+    @apply bg-gradient-to-r from-[#6C63FF] to-[#9B8FFF] text-white font-bold text-[16px]
+           py-4 px-8 rounded-2xl shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]
+           transition-all duration-200 tracking-wide;
+  }
+
+  .btn-secondary-glass {
+    @apply bg-white/80 border border-[#DDD9F5] text-[#6C63FF] font-bold text-[15px]
+           py-4 px-6 rounded-2xl hover:bg-[#EAE8FF] transition-all duration-200;
+  }
+
+  /* Sidebar glass card */
+  .glass-card-sidebar {
+    @apply bg-white/20 backdrop-blur-sm border border-white/30 rounded-2xl p-5;
+  }
+
+  /* Periwinkle color aliases */
+  .text-periwinkle { color: #6C63FF; }
+  .text-periwinkle-dark { color: #4B44CC; }
+  .bg-periwinkle { background-color: #6C63FF; }
+  .bg-periwinkle\/10 { background-color: rgba(108, 99, 255, 0.1); }
+}
+
+/* Animations */
+@keyframes pulse-coral {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+.pulse-dot {
+  animation: pulse-coral 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

@@ -1,0 +1,55 @@
+{
+  "best_model": "gradient_boosting",
+  "results": [
+    {
+      "name": "logistic_regression",
+      "cv_accuracy": 0.85,
+      "cv_f1": 0.8615536740841663,
+      "cv_auc": 0.91379930147372,
+      "test_accuracy": 0.8292682926829268,
+      "test_f1": 0.8458149779735683,
+      "test_auc": 0.9229523809523809,
+      "generalization_gap": 0.02073170731707319
+    },
+    {
+      "name": "random_forest",
+      "cv_accuracy": 0.9304878048780487,
+      "cv_f1": 0.9322474994225072,
+      "cv_auc": 0.9840463412556437,
+      "test_accuracy": 0.9609756097560975,
+      "test_f1": 0.9615384615384616,
+      "test_auc": 0.9873333333333332,
+      "generalization_gap": 0.030487804878048808
+    },
+    {
+      "name": "gradient_boosting",
+      "cv_accuracy": 0.9609756097560975,
+      "cv_f1": 0.9617190040491218,
+      "cv_auc": 0.9911303134849646,
+      "test_accuracy": 0.9658536585365853,
+      "test_f1": 0.9671361502347418,
+      "test_auc": 0.9982857142857143,
+      "generalization_gap": 0.004878048780487809
+    },
+    {
+      "name": "svm",
+      "cv_accuracy": 0.9085365853658537,
+      "cv_f1": 0.9123324811087332,
+      "cv_auc": 0.9642836911150864,
+      "test_accuracy": 0.9170731707317074,
+      "test_f1": 0.92018779342723,
+      "test_auc": 0.9706666666666667,
+      "generalization_gap": 0.008536585365853666
+    },
+    {
+      "name": "adaboost",
+      "cv_accuracy": 0.8719512195121952,
+      "cv_f1": 0.874681613978969,
+      "cv_auc": 0.9441004344492718,
+      "test_accuracy": 0.9073170731707317,
+      "test_f1": 0.9107981220657277,
+      "test_auc": 0.952952380952381,
+      "generalization_gap": 0.035365853658536506
+    }
+  ]
+}
