@@ -40,6 +40,9 @@ public class User {
     @Column(unique = true, nullable = false, length = 150)
     private String email;
 
+    @Column(name = "government_id", length = 100)
+    private String governmentId;
+
     @Column(name = "password_hash", nullable = false)
     private String passwordHash;
 

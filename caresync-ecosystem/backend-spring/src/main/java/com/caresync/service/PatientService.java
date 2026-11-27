@@ -7,6 +7,7 @@ import com.caresync.risk.RiskAssessment;
 import com.caresync.risk.RiskRepository;
 import com.caresync.user.Patient;
 import com.caresync.user.PatientRepository;
+import com.caresync.user.User;
 import com.caresync.vitals.PatientVitals;
 import com.caresync.vitals.VitalsRepository;
 import lombok.RequiredArgsConstructor;

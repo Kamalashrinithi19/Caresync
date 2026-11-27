@@ -11,7 +11,9 @@ import com.caresync.user.*;
 import com.caresync.vitals.PatientVitals;
 import com.caresync.vitals.VitalsRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
@@ -21,6 +23,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Component
+@ConditionalOnProperty(prefix = "caresync.seed", name = "demo-data", havingValue = "true")
 @RequiredArgsConstructor
 public class DataSeeder implements CommandLineRunner {
 
@@ -33,14 +36,22 @@ public class DataSeeder implements CommandLineRunner {
     private final PrescriptionRepository prescriptionRepository;
     private final PasswordEncoder passwordEncoder;
 
+    @Value("${caresync.seed.demo-user-password:}")
+    private String demoUserPassword;
+
     @Override
     public void run(String... args) throws Exception {
+        if (demoUserPassword.isBlank()) {
+            throw new IllegalStateException(
+                    "Set CARESYNC_DEMO_USER_PASSWORD when demo data seeding is enabled");
+        }
+
         // 1. Create Doctor Shaheer
         Doctor shaheer = doctorRepository.findByLicenseId("LIC12345").orElseGet(() -> {
             Doctor d = new Doctor();
             d.setEmail("shaheer@caresync.com");
             d.setFullName("Dr. Shaheer");
-            d.setPasswordHash(passwordEncoder.encode("***REDACTED***"));
+            d.setPasswordHash(passwordEncoder.encode(demoUserPassword));
             d.setRole(Role.DOCTOR);
             d.setCareId("DOC-SHAHEER");
             d.setLicenseId("LIC12345");
@@ -56,7 +67,7 @@ public class DataSeeder implements CommandLineRunner {
             Patient theo = new Patient();
             theo.setEmail("theo@caresync.com");
             theo.setFullName("Theo James");
-            theo.setPasswordHash(passwordEncoder.encode("***REDACTED***"));
+            theo.setPasswordHash(passwordEncoder.encode(demoUserPassword));
             theo.setRole(Role.PATIENT);
             theo.setCareId("PAT-THEO");
             theo.setDateOfBirth(LocalDate.of(1985, 5, 20));
@@ -72,7 +83,7 @@ public class DataSeeder implements CommandLineRunner {
             Patient kate = new Patient();
             kate.setEmail("kate@caresync.com");
             kate.setFullName("Kate Williams");
-            kate.setPasswordHash(passwordEncoder.encode("***REDACTED***"));
+            kate.setPasswordHash(passwordEncoder.encode(demoUserPassword));
             kate.setRole(Role.PATIENT);
             kate.setCareId("PAT-KATE");
             kate.setDateOfBirth(LocalDate.of(1992, 8, 12));

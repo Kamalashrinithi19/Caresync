@@ -1,13 +1,14 @@
+import os
 import mysql.connector
 import bcrypt
 import argparse
 
 # Config
 DB_CONFIG = {
-    "host": "localhost",
-    "user": "root",
-    "password": "***REDACTED***",
-    "database": "caresync_db"
+    "host": os.environ["CARESYNC_DB_HOST"],
+    "user": os.environ["CARESYNC_DB_USER"],
+    "password": os.environ["CARESYNC_DB_PASSWORD"],
+    "database": os.environ["CARESYNC_DB_NAME"],
 }
 
 def hash_password(password):
@@ -59,14 +60,15 @@ def seed():
             cursor.execute("SET FOREIGN_KEY_CHECKS = 1;")
 
         # 1. Seed Doctor
-        doctor_pass = hash_password("***REDACTED***")
+        seed_password = os.environ["CARESYNC_SEED_USER_PASSWORD"]
+        doctor_pass = hash_password(seed_password)
         cursor.execute("""
             INSERT INTO users (name, email, password, role) 
             VALUES ('Dr. Kamalam', 'dr.shri@caresync.com', %s, 'ROLE_DOCTOR')
         """, (doctor_pass,))
         
         # 2. Seed Stable Patients
-        patient_pass = hash_password("***REDACTED***")
+        patient_pass = hash_password(seed_password)
         patients = [
             ('Alice Smith', 'alice@example.com'),
             ('Bob Jones', 'bob@example.com'),

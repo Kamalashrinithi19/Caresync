@@ -43,6 +43,13 @@ the agents service loads it with `python-dotenv`. Copy
 `caresync-frontend/.env.example` to `caresync-frontend/.env` for local API URLs.
 The checked-in example files contain placeholders only.
 
+Demo data seeding is disabled by default. To enable it locally, set
+`CARESYNC_SEED_DEMO_DATA=true` and provide a private
+`CARESYNC_DEMO_USER_PASSWORD`; do not enable demo seeding in production.
+The standalone MySQL seed script also requires `CARESYNC_DB_HOST`,
+`CARESYNC_DB_USER`, `CARESYNC_DB_PASSWORD`, `CARESYNC_DB_NAME`, and
+`CARESYNC_SEED_USER_PASSWORD`.
+
 The optional agents service also needs `JWT_SECRET` (the same value as Spring),
 `GEMINI_API_KEY`, `SPRING_BOOT_URL`, `FRONTEND_ORIGINS`, and `PORT`. Configure
 `AGENTS_SERVICE_URL` on Spring to the public agents-service URL when deployed.
