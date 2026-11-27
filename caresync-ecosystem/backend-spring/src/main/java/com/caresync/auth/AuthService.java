@@ -4,16 +4,17 @@ import com.caresync.auth.dto.AuthResponse;
 import com.caresync.auth.dto.LoginRequest;
 import com.caresync.auth.dto.RegisterRequest;
 import com.caresync.user.*;
-import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.http.ResponseCookie;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
+import java.time.Duration;
 
 @Service
 @RequiredArgsConstructor
@@ -26,6 +27,12 @@ public class AuthService {
     private final JwtUtil jwtUtil;
     private final AuthenticationManager authenticationManager;
     private final CareIdGeneratorService careIdGeneratorService;
+
+    @Value("${auth.refresh-cookie.secure:false}")
+    private boolean refreshCookieSecure;
+
+    @Value("${auth.refresh-cookie.same-site:Lax}")
+    private String refreshCookieSameSite;
 
     public AuthResponse register(RegisterRequest request, HttpServletResponse response) {
         if (userRepository.existsByEmail(request.getEmail())) {
@@ -135,10 +142,13 @@ public class AuthService {
     }
 
     private void setRefreshTokenCookie(HttpServletResponse response, String refreshToken) {
-        Cookie cookie = new Cookie("refresh_token", refreshToken);
-        cookie.setHttpOnly(true);
-        cookie.setPath("/api/auth/refresh");
-        cookie.setMaxAge(7 * 24 * 60 * 60); // 7 days
-        response.addCookie(cookie);
+        ResponseCookie cookie = ResponseCookie.from("refresh_token", refreshToken)
+                .httpOnly(true)
+                .secure(refreshCookieSecure)
+                .sameSite(refreshCookieSameSite)
+                .path("/api/auth/refresh")
+                .maxAge(Duration.ofDays(7))
+                .build();
+        response.addHeader("Set-Cookie", cookie.toString());
     }
 }

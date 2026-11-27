@@ -5,8 +5,15 @@ import joblib
 import os
 
 app = Flask(__name__)
-# Allow React frontend
-CORS(app, resources={r"/api/*": {"origins": "http://localhost:5173"}, r"/static/*": {"origins": "http://localhost:5173"}})
+frontend_origins = [
+    origin.strip()
+    for origin in os.environ.get(
+        "FRONTEND_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173"
+    ).split(",")
+    if origin.strip()
+]
+CORS(app, resources={r"/api/*": {"origins": frontend_origins}, r"/static/*": {"origins": frontend_origins}})
 
 HEART_MODEL_PATH = 'model/heart_model.pkl'
 LEGACY_MODEL_PATH = 'model/model.pkl'
@@ -43,6 +50,8 @@ def predict():
         data = request.get_json()
         if model_type == "heart":
             payload = {k: data.get(k, 0) for k in heart_features}
+            if "bp_chol_index" in heart_features:
+                payload["bp_chol_index"] = data.get("trestbps", 0) * data.get("chol", 0) / 100.0
             features_df = pd.DataFrame([payload])[heart_features]
             prediction_prob = float(model.predict_proba(features_df)[0][1])
             predicted_label = int(model.predict(features_df)[0])
@@ -109,4 +118,4 @@ def serve_analytics(filename):
     return send_from_directory('static/analytics', filename)
 
 if __name__ == '__main__':
-    app.run(port=5000)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5000")))

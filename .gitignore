@@ -59,3 +59,7 @@ desktop.ini
 # ─── Logs ─────────────────────────────────────────────────────────────────────
 *.log
 logs/
+
+# Local agent indexes and downloaded reference documents
+caresync-agents/chroma_db/
+caresync-agents/data/*.pdf
