@@ -34,3 +34,15 @@ its listening port.
 Do not commit `.env` files, generated vector databases, downloaded guideline
 PDFs, or local credentials. Rotate any credentials that have already been
 committed before deploying.
+
+## Local environment files
+
+For local development, copy `.env.example` to `.env`, then fill in the
+database password and a private JWT secret. The backend launcher reads `.env`;
+the agents service loads it with `python-dotenv`. Copy
+`caresync-frontend/.env.example` to `caresync-frontend/.env` for local API URLs.
+The checked-in example files contain placeholders only.
+
+The optional agents service also needs `JWT_SECRET` (the same value as Spring),
+`GEMINI_API_KEY`, `SPRING_BOOT_URL`, `FRONTEND_ORIGINS`, and `PORT`. Configure
+`AGENTS_SERVICE_URL` on Spring to the public agents-service URL when deployed.

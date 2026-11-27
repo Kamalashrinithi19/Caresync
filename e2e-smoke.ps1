@@ -5,6 +5,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $stamp = Get-Date -Format "yyyyMMddHHmmss"
+$testPassword = [Guid]::NewGuid().ToString("N") + "Aa1!"
 $doctorEmail = "doctor$stamp@caresync.test"
 $patientEmail = "patient$stamp@caresync.test"
 $headers = @{ Origin = $Origin }
@@ -46,7 +47,7 @@ if ($preflight.Headers["Access-Control-Allow-Origin"] -ne $Origin) {
 $doctorSignup = Invoke-Json Post "/auth/signup" @{
     fullName = "E2E Doctor"
     email = $doctorEmail
-    password = "***REDACTED***"
+    password = $testPassword
     role = "DOCTOR"
     gender = "FEMALE"
     dateOfBirth = "1985-01-10"
@@ -59,13 +60,13 @@ $doctorSignup = Invoke-Json Post "/auth/signup" @{
 
 $doctorLogin = Invoke-Json Post "/auth/signin" @{
     email = $doctorEmail
-    password = "***REDACTED***"
+    password = $testPassword
 }
 
 $patientSignup = Invoke-Json Post "/auth/signup" @{
     fullName = "E2E Patient"
     email = $patientEmail
-    password = "***REDACTED***"
+    password = $testPassword
     role = "PATIENT"
     gender = "MALE"
     dateOfBirth = "1995-02-20"
@@ -79,7 +80,7 @@ $patientSignup = Invoke-Json Post "/auth/signup" @{
 
 $patientLogin = Invoke-Json Post "/auth/signin" @{
     email = $patientEmail
-    password = "***REDACTED***"
+    password = $testPassword
 }
 
 $profile = Invoke-Json Get "/patients/me/profile" $null $patientLogin.token
